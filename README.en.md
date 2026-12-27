@@ -6,7 +6,7 @@ A desktop bike sharing management application built using Python Tkinter and SQL
 
 ## Features
 
-- Registration and sign-in, with the default or a custom database.
+- Local demo sign-in and a working-directory SQLite database.
 - Bike revenue, operating status and location records.
 - Regional revenue and customer data management.
 - Tkinter forms and SQLite schema examples.
@@ -34,8 +34,22 @@ The repository includes `bikesys.db`. Back it up and work on an isolated copy. T
 | [sqlite_table_create.py](sqlite_table_create.py) | Schema creation |
 | [sqlite_table_input.py](sqlite_table_input.py) | Example data insertion |
 
+## Walkthrough (work on a copy)
+
+From the working directory, confirm that GUI and SQLite modules are available:
+
+```bash
+python -c "import tkinter, sqlite3; print(sqlite3.sqlite_version)"
+python loginpage.py
+```
+
+The sign-in window displays the local demonstration account hint; use the on-screen hint only in this demo. It is not an account-management authentication system. After signing in, select a module such as bike status, then use Query or Refresh to check the copied database. Practice Insert, Update or Delete only in a disposable copy and reopen the table to inspect the result.
+
+SQLite is accessed relative to the working directory. If a table is missing or empty, first verify the project directory and copied `bikesys.db` file. Do not immediately recreate or reset the database.
+
 ## Status and license
 
 This is a legacy local desktop project. The GUI was not rerun and the database was not modified in this documentation review. Actual customer information requires controlled storage and production-grade authentication rather than the demo configuration.
 
 [GPL-3.0 or later](LICENSE); see [COPYING](COPYING).
+
