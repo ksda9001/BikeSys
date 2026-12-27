@@ -1,35 +1,41 @@
-All of the source code to this product is available under gpl-v3 Copyright© 2021 谈翰文
+# BikeSys · 共享单车管理系统
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
-License as published by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+[English](README.en.md)
 
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
+使用 Python Tkinter 和 SQLite3 实现的桌面端共享单车管理系统。无需独立数据库服务器，业务记录保存在本地 SQLite 数据库中。
 
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/
+## 功能
 
-# 项目介绍
+- 登录、注册界面；可使用默认或自定义数据库。
+- 单车收入、状态和定位记录。
+- 区域收入与客户信息管理。
+- Tkinter 界面与 SQLite 表结构示例。
 
-本项目由Tkinter编写  
-数据库部分使用SQLITE3  
+## 快速开始
 
-默认登录用户名&密码 user 123456  
-实现以下功能：
+需要 Python 3 与可用的 Tkinter（Python 标准库中的 SQLite3 已用于存储）。历史缓存文件显示原开发环境使用过 Python 3.8；其他版本尚未重新验证。
 
-1. 注册或登录界面及默认或自定义数据库
-2. 各车的收入记录Table
-3. 车状态Table
-4. 车定位Table
-5. 区域收入记录Table
-6. 客户的信息Table  
+在仓库目录运行：
 
-**主文件为：loginpage.py**  
-* sqlite_check.py  
-* sqlite_table_create.py
-* sqlite_table_input.py  
+```bash
+python loginpage.py
+```
 
-分别为数据库表的检查，创建和插入数据。
+仓库包含 `bikesys.db`，请先复制备份，并在独立目录操作。不建议用源码中的演示账号或示例数据管理真实客户。现有数据库不需要重新建表即可用于适配性测试；运行建表或插入脚本前务必在数据库副本上核对行为。
+
+## 项目结构
+
+| 文件 | 用途 |
+| --- | --- |
+| [loginpage.py](loginpage.py) | 程序入口与登录界面 |
+| [main_page.py](main_page.py) | 数据管理主界面 |
+| [instructions.py](instructions.py) | 使用说明窗口 |
+| [sqlite_check.py](sqlite_check.py) | SQLite 检查 |
+| [sqlite_table_create.py](sqlite_table_create.py) | 表定义与创建 |
+| [sqlite_table_input.py](sqlite_table_input.py) | 数据插入示例 |
+
+## 状态与许可
+
+旧版本地桌面项目，未重新运行 GUI 或修改数据库文件。真实客户信息应使用独立、受控的存储，且不应将现有演示认证直接用于生产。
+
+[GPL-3.0 或后续版本](LICENSE)，详见 [COPYING](COPYING)。
